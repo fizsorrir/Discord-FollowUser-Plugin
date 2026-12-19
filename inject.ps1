@@ -1,5 +1,5 @@
-﻿$ErrorActionPreference = 'Stop'
-$Host.UI.RawUI.WindowTitle = 'Discord Fake Mute/Deafen Plugin Injector'
+$ErrorActionPreference = 'Stop'
+$Host.UI.RawUI.WindowTitle = 'BetterDiscord Plugin Injector'
 
 $ScriptDir = if ($env:FV_INJECTOR_DIR) { $env:FV_INJECTOR_DIR.TrimEnd('\') } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
 $PluginsSource = @(Get-ChildItem -LiteralPath $ScriptDir -Filter '*.plugin.js' -File -ErrorAction SilentlyContinue | Sort-Object Name)
@@ -8,13 +8,13 @@ function Write-Banner {
     Clear-Host
     Write-Host ''
     Write-Host '  ================================================' -ForegroundColor DarkCyan
-    Write-Host '   Discord Fake Mute/Deafen Plugin Injector' -ForegroundColor Cyan
+    Write-Host '   BetterDiscord Plugin Injector' -ForegroundColor Cyan
     Write-Host '   by btc' -ForegroundColor DarkGray
     Write-Host '  ================================================' -ForegroundColor DarkCyan
     Write-Host ''
-    Write-Host '  Auto-installs Discord (if missing), BetterDiscord, and plugins.' -ForegroundColor Gray
+    Write-Host '  Auto-installs Discord (if missing), BetterDiscord, and plugin files from this folder.' -ForegroundColor Gray
     Write-Host '  Supports Stable, Canary, PTB, Development, and Portable builds.' -ForegroundColor Gray
-    Write-Host '  Works with current Discord desktop builds (including newer Rust-based builds).' -ForegroundColor DarkGray
+    Write-Host '  Copies every *.plugin.js from this folder into BetterDiscord.' -ForegroundColor DarkGray
     Write-Host ''
 }
 
